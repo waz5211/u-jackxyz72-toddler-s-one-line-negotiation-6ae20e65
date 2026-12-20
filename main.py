@@ -6,6 +6,8 @@ LINE = "Okay, I eat ONE broccoli, but it gotta say sorry first for being a yucky
 
 
 def main() -> None:
+    # The gate allows at most 120 characters on a single line.
+    assert 1 <= len(LINE) <= 120 and "\n" not in LINE
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     parent = os.path.dirname(output_path)
     if parent:
